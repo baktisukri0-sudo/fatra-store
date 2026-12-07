@@ -285,15 +285,6 @@ a:focus-visible {
   border-bottom: 3px dashed var(--ink);
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  color: var(--purple);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
 .hero h1 {
   margin: 0;
   color: var(--ink);

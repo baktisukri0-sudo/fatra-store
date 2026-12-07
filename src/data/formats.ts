@@ -32,56 +32,61 @@ https://whatsapp.com/channel/0029VbARY7wDzgTJRNATIb3t
 *#SEMOGA AKUN KALIAN CEPAT SOLD, TRANSAKSI LANCAR, REZEKI MAKIN DERAS. AAMIIN!*`,
   },
   {
-    id: 'need',
+    id: 'post',
     index: '02',
-    menu: 'FORMAT JASA NEED',
-    title: 'FATRA STORE — JASA NEED',
-    badge: 'PENCARI',
-    body: `*[ PENCARI BUKAN ADMIN ]*
-
-
-NOMOR PENCARI :
-BUDGET :
-LOGIN :
-SPEK :
-
-
-ᛝ Trx wajib rekber Fatra Store ya
-ᛝ Penawaran langsung ke nomor pencari
-
-
-📌 *Kontak Fatra Store :*
-📞 WA Japost : 089636633462
-📞 WA Rekber : 0895333388835
-
-
-*SELAIN NO DI ATAS ITU CLONE YA*`,
+    menu: 'FORMAT JUAL AKUN',
+    title: 'FORMAT JUAL AKUN',
+    badge: 'PENJUAL',
+    body: [
+      '*FATRA STORE — JASA POST*```[ BUKAN AKUN ADMIN ]```',
+      '',
+      '',
+      'NOMOR PENJUAL : ',
+      'SPEK AKUN :',
+      'HARGA :',
+      'LOGIN :',
+      '',
+      '',
+      'ᛝ Trx wajib rekber Fatra Store ya',
+      'ᛝ Nego langsung ke nomor penjual',
+      '',
+      '',
+      '📌 *Kontak Fatra Store :*  ',
+      '📞 WA Japost : 089636633462 ',
+      '📞 WA Rekber : 0895333388835',
+      '',
+      '',
+      '*SELAIN NO DI ATAS ITU CLONE YA*',
+    ].join('\n'),
   },
   {
-    id: 'post',
+    id: 'need',
     index: '03',
-    menu: 'FORMAT JASA POST',
-    title: 'FATRA STORE — JASA POST',
-    badge: 'PENJUAL',
-    body: `*[ BUKAN AKUN ADMIN ]*
-
-
-NOMOR PENJUAL :
-SPEK AKUN :
-HARGA :
-LOGIN :
-
-
-ᛝ Trx wajib rekber Fatra Store ya
-ᛝ Nego langsung ke nomor penjual
-
-
-📌 *Kontak Fatra Store :*
-📞 WA Japost : 089636633462
-📞 WA Rekber : 0895333388835
-
-
-*SELAIN NO DI ATAS ITU CLONE YA*`,
+    menu: 'FORMAT CARI AKUN',
+    title: 'FORMAT CARI AKUN',
+    badge: 'PENCARI',
+    body: [
+      '*FATRA STORE — JASA NEED*',
+      '```[ PENCARI BUKAN ADMIN ]```',
+      '',
+      '',
+      'NOMOR PENCARI : ',
+      'BUDGET : ',
+      'LOGIN : ',
+      'SPEK : ',
+      '',
+      '',
+      'ᛝ Trx wajib rekber Fatra Store ya',
+      'ᛝ Penawaran langsung ke nomor pencari',
+      '',
+      '',
+      '📌 *Kontak Fatra Store :*  ',
+      '📞 WA Japost : 089636633462 ',
+      '📞 WA Rekber : 0895333388835',
+      '',
+      '',
+      '*SELAIN NO DI ATAS ITU CLONE YA*',
+    ].join('\n'),
   },
 ];
 
