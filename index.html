@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4ecd8" />
+    <meta
+      name="description"
+      content="FATRA STORE — JAPOST TERMINAL. Tempat menyimpan dan menyalin format Jasa Need serta Jasa Post dengan cepat."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>FATRA STORE — JAPOST TERMINAL</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#panels">Lewati ke menu format</a>
+
+    <div class="deco deco-yellow" aria-hidden="true"></div>
+    <div class="deco deco-purple" aria-hidden="true"></div>
+
+    <main class="stage" id="main">
+      <section class="terminal" id="terminal" aria-label="FATRA STORE JAPOST Terminal">
+        <div class="titlebar">
+          <div class="traffic" role="group" aria-label="Kontrol jendela terminal">
+            <button
+              class="dot dot-red"
+              data-action="exit"
+              type="button"
+              aria-label="Exit, tutup terminal"
+              title="Exit"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+            <button
+              class="dot dot-yellow"
+              data-action="minimize"
+              type="button"
+              aria-label="Minimize, sembunyikan terminal"
+              title="Minimize"
+            >
+              <span aria-hidden="true">−</span>
+            </button>
+            <button
+              class="dot dot-green"
+              data-action="zoom"
+              type="button"
+              aria-label="Zoom, perbesar terminal"
+              aria-pressed="false"
+              title="Zoom"
+            >
+              <span data-zoom-glyph aria-hidden="true">⤢</span>
+            </button>
+          </div>
+
+          <p class="titlebar-title">fatra@store: ~/japost</p>
+
+          <p class="titlebar-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            SYSTEM ONLINE
+          </p>
+        </div>
+
+        <div class="terminal-body">
+          <header class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">// STATIC FORMAT VAULT</p>
+              <h1>
+                <span class="h1-top">FATRA STORE</span>
+                <span class="accent">JAPOST TERMINAL</span>
+              </h1>
+              <p class="subtitle">Pilih format. Salin. Kirim. Tanpa ribet.</p>
+            </div>
+
+            <div class="hero-status">
+              <span class="pulse" aria-hidden="true"></span>
+              <div>
+                <span>SYSTEM</span>
+                <strong>ONLINE</strong>
+              </div>
+            </div>
+          </header>
+
+          <nav class="tabs" id="tabs" role="tablist" aria-label="Menu format"></nav>
+
+          <section class="panels" id="panels"></section>
+
+          <footer class="terminal-footer">
+            <p class="footer-note">
+              <span class="prompt">fatra@store:~$</span> siap menyalin format<span
+                class="blink"
+                aria-hidden="true"
+                >_</span
+              >
+            </p>
+            <button class="btn btn-accent" id="copy-all" type="button">COPY ALL</button>
+          </footer>
+        </div>
+      </section>
+
+      <button class="dock" id="dock" type="button" hidden aria-label="Buka kembali terminal">
+        <span class="dock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="dock-label">FATRA STORE <small>JAPOST TERMINAL</small></span>
+        <span class="dock-restore">BUKA</span>
+      </button>
+
+      <div class="exit-stage" id="exit-stage" hidden>
+        <p class="exit-note">// TERMINAL DITUTUP</p>
+        <button class="btn btn-hero" id="open-terminal" type="button">OPEN TERMINAL</button>
+      </div>
+    </main>
+
+    <div class="modal" id="preview-modal" hidden>
+      <div class="modal-backdrop" data-close-preview></div>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="preview-title"
+      >
+        <header class="modal-head">
+          <div>
+            <p class="modal-kicker">PREVIEW FORMAT</p>
+            <h2 id="preview-title"></h2>
+          </div>
+          <button
+            class="close-btn"
+            id="close-preview"
+            type="button"
+            aria-label="Tutup preview"
+          >
+            ✕
+          </button>
+        </header>
+
+        <pre class="preview-text" id="preview-text" tabindex="0"></pre>
+
+        <footer class="modal-foot">
+          <p class="modal-hint">Teks asli • simbol WhatsApp tetap utuh</p>
+          <button class="btn btn-primary" id="preview-copy" type="button">COPY FORMAT</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      FORMAT BERHASIL DISALIN
+    </div>
+
+    <noscript>
+      <p class="noscript">
+        JavaScript wajib aktif untuk membuka FATRA STORE — JAPOST TERMINAL.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
