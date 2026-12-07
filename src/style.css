@@ -471,18 +471,51 @@ a:focus-visible {
   transform: rotate(1deg);
 }
 
-.format-text {
-  max-height: min(420px, 55vh);
+.format-box {
   margin: 0 0 18px;
-  overflow: auto;
-  padding: 18px;
   background: var(--paper-muted);
   border: 2px solid var(--ink);
   border-left: 8px solid var(--purple);
+}
+
+.format-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  background: #efe4cc;
+  border-bottom: 2px solid var(--ink);
+}
+
+.format-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.format-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.format-text {
+  max-height: min(420px, 55vh);
+  margin: 0;
+  overflow: auto;
+  padding: 16px 18px;
+  background: transparent;
+  border: 0;
   color: #191713;
   font-family: var(--font-mono);
   font-size: clamp(0.78rem, 1.35vw, 0.9rem);
-  line-height: 1.7;
+  line-height: 1.6;
   overflow-wrap: anywhere;
   scrollbar-color: var(--purple) #e9dfc9;
   scrollbar-width: thin;
@@ -505,12 +538,6 @@ a:focus-visible {
 .preview-text::-webkit-scrollbar-thumb {
   background: var(--purple);
   border: 2px solid #e9dfc9;
-}
-
-.panel-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 
 .btn {
@@ -545,6 +572,25 @@ a:focus-visible {
   transform: translate(2px, 2px);
 }
 
+.btn-compact {
+  padding: 7px 10px;
+  border-width: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.btn-compact:hover {
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.btn-compact:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(1px, 1px);
+}
+
 .btn-primary {
   background: var(--purple);
   color: #fff9ee;
@@ -565,10 +611,6 @@ a:focus-visible {
   background: var(--yellow);
   box-shadow: 8px 8px 0 var(--ink);
   font-size: 1rem;
-}
-
-.panel-actions .btn {
-  flex: 1 1 160px;
 }
 
 .terminal-footer {
@@ -1046,15 +1088,26 @@ a:focus-visible {
     padding: 16px 14px;
   }
 
+  .format-box {
+    border-left-width: 6px;
+  }
+
+  .format-toolbar {
+    padding: 7px 8px;
+  }
+
+  .format-label {
+    display: none;
+  }
+
+  .format-actions {
+    width: 100%;
+  }
+
   .format-text {
     max-height: min(360px, 52vh);
     padding: 14px;
-    border-left-width: 6px;
     font-size: 0.78rem;
-  }
-
-  .panel-actions .btn {
-    flex-basis: 100%;
   }
 
   .terminal-footer {

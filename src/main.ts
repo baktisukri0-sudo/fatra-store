@@ -90,23 +90,35 @@ const buildInterface = (): void => {
     formatText.tabIndex = 0;
     formatText.setAttribute('aria-label', `Format ${format.title}`);
 
-    const actions = document.createElement('div');
-    actions.className = 'panel-actions';
+    const formatBox = document.createElement('div');
+    formatBox.className = 'format-box';
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'format-toolbar';
+
+    const toolbarLabel = document.createElement('span');
+    toolbarLabel.className = 'format-label';
+    toolbarLabel.textContent = 'FORMAT WHATSAPP';
+
+    const toolbarActions = document.createElement('div');
+    toolbarActions.className = 'format-actions';
 
     const copyButton = document.createElement('button');
     copyButton.type = 'button';
-    copyButton.className = 'btn btn-primary';
+    copyButton.className = 'btn btn-compact btn-primary';
     copyButton.dataset.copy = format.id;
     copyButton.textContent = 'COPY FORMAT';
 
     const previewButton = document.createElement('button');
     previewButton.type = 'button';
-    previewButton.className = 'btn';
+    previewButton.className = 'btn btn-compact';
     previewButton.dataset.preview = format.id;
     previewButton.textContent = 'PREVIEW';
 
-    actions.append(copyButton, previewButton);
-    panel.append(head, formatText, actions);
+    toolbarActions.append(previewButton, copyButton);
+    toolbar.append(toolbarLabel, toolbarActions);
+    formatBox.append(toolbar, formatText);
+    panel.append(head, formatBox);
     panelsElement.append(panel);
   });
 };

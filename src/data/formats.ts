@@ -18,16 +18,13 @@ export const formats: JapostFormat[] = [
     badge: 'WAJIB DIBACA',
     body: `* KETENTUAN JAPOST DI SINI :
 
-
 ᛝ SAVE NOMOR GW
 ᛝ WAJIB JOIN SALURAN
 ᛝ FEE RAMAH DI KANTONG
 ᛝ SETIAP JAPOST, MC / REKBER GW
 
-
 Link Saluran Utama :
 https://whatsapp.com/channel/0029VbARY7wDzgTJRNATIb3t
-
 
 *#SEMOGA AKUN KALIAN CEPAT SOLD, TRANSAKSI LANCAR, REZEKI MAKIN DERAS. AAMIIN!*`,
   },
@@ -38,23 +35,20 @@ https://whatsapp.com/channel/0029VbARY7wDzgTJRNATIb3t
     title: 'FORMAT JUAL AKUN',
     badge: 'PENJUAL',
     body: [
-      '*FATRA STORE — JASA POST*```[ BUKAN AKUN ADMIN ]```',
-      '',
+      '*FATRA STORE — JASA POST*',
+      '```[ BUKAN AKUN ADMIN ]```',
       '',
       'NOMOR PENJUAL : ',
       'SPEK AKUN :',
       'HARGA :',
       'LOGIN :',
       '',
-      '',
       'ᛝ Trx wajib rekber Fatra Store ya',
       'ᛝ Nego langsung ke nomor penjual',
-      '',
       '',
       '📌 *Kontak Fatra Store :*  ',
       '📞 WA Japost : 089636633462 ',
       '📞 WA Rekber : 0895333388835',
-      '',
       '',
       '*SELAIN NO DI ATAS ITU CLONE YA*',
     ].join('\n'),
@@ -69,21 +63,17 @@ https://whatsapp.com/channel/0029VbARY7wDzgTJRNATIb3t
       '*FATRA STORE — JASA NEED*',
       '```[ PENCARI BUKAN ADMIN ]```',
       '',
-      '',
       'NOMOR PENCARI : ',
       'BUDGET : ',
       'LOGIN : ',
       'SPEK : ',
       '',
-      '',
       'ᛝ Trx wajib rekber Fatra Store ya',
       'ᛝ Penawaran langsung ke nomor pencari',
-      '',
       '',
       '📌 *Kontak Fatra Store :*  ',
       '📞 WA Japost : 089636633462 ',
       '📞 WA Rekber : 0895333388835',
-      '',
       '',
       '*SELAIN NO DI ATAS ITU CLONE YA*',
     ].join('\n'),
