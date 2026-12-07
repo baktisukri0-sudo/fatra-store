@@ -84,13 +84,12 @@
 
           <footer class="terminal-footer">
             <p class="footer-note">
-              <span class="prompt">fatra@store:~$</span> siap menyalin format<span
+              <span class="prompt">fatra@store:~$</span> tampilan WhatsApp aktif<span
                 class="blink"
                 aria-hidden="true"
                 >_</span
               >
             </p>
-            <button class="btn btn-accent" id="copy-all" type="button">COPY ALL</button>
           </footer>
         </div>
       </section>
@@ -106,38 +105,6 @@
         <button class="btn btn-hero" id="open-terminal" type="button">OPEN TERMINAL</button>
       </div>
     </main>
-
-    <div class="modal" id="preview-modal" hidden>
-      <div class="modal-backdrop" data-close-preview></div>
-      <div
-        class="modal-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="preview-title"
-      >
-        <header class="modal-head">
-          <div>
-            <p class="modal-kicker">PREVIEW FORMAT</p>
-            <h2 id="preview-title"></h2>
-          </div>
-          <button
-            class="close-btn"
-            id="close-preview"
-            type="button"
-            aria-label="Tutup preview"
-          >
-            ✕
-          </button>
-        </header>
-
-        <pre class="preview-text" id="preview-text" tabindex="0"></pre>
-
-        <footer class="modal-foot">
-          <p class="modal-hint">Teks asli • simbol WhatsApp tetap utuh</p>
-          <button class="btn btn-primary" id="preview-copy" type="button">COPY FORMAT</button>
-        </footer>
-      </div>
-    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
       FORMAT BERHASIL DISALIN

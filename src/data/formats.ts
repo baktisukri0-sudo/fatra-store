@@ -89,7 +89,3 @@ export const formatById = (id: FormatId): JapostFormat => {
 
   return format;
 };
-
-export const copyAllText = formats
-  .map((format) => `=== ${format.menu} ===\n\n${format.body}`)
-  .join('\n\n\n');

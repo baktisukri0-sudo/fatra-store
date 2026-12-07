@@ -1,10 +1,5 @@
-import {
-  copyAllText,
-  formatById,
-  formats,
-  type FormatId,
-  type JapostFormat,
-} from './data/formats';
+import { formatById, formats, type FormatId } from './data/formats';
+import { renderWhatsAppText } from './lib/whatsapp';
 import './style.css';
 
 const select = <T extends Element>(selector: string): T => {
@@ -20,17 +15,11 @@ const select = <T extends Element>(selector: string): T => {
 const terminal = select<HTMLElement>('#terminal');
 const tabsElement = select<HTMLElement>('#tabs');
 const panelsElement = select<HTMLElement>('#panels');
-const copyAllButton = select<HTMLButtonElement>('#copy-all');
 const toast = select<HTMLElement>('#toast');
 const dock = select<HTMLButtonElement>('#dock');
 const exitStage = select<HTMLElement>('#exit-stage');
 const openTerminalButton = select<HTMLButtonElement>('#open-terminal');
 const zoomGlyph = select<HTMLElement>('[data-zoom-glyph]');
-const previewModal = select<HTMLElement>('#preview-modal');
-const previewTitle = select<HTMLElement>('#preview-title');
-const previewText = select<HTMLElement>('#preview-text');
-const previewCopyButton = select<HTMLButtonElement>('#preview-copy');
-const closePreviewButton = select<HTMLButtonElement>('#close-preview');
 const zoomButton = select<HTMLButtonElement>('[data-action="zoom"]');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -86,38 +75,37 @@ const buildInterface = (): void => {
 
     const formatText = document.createElement('pre');
     formatText.className = 'format-text';
-    formatText.textContent = format.body;
+    formatText.innerHTML = renderWhatsAppText(format.body);
+    formatText.dataset.raw = format.body;
     formatText.tabIndex = 0;
     formatText.setAttribute('aria-label', `Format ${format.title}`);
 
     const formatBox = document.createElement('div');
     formatBox.className = 'format-box';
 
-    const toolbar = document.createElement('div');
-    toolbar.className = 'format-toolbar';
+    if (format.id !== 'ketentuan') {
+      const toolbar = document.createElement('div');
+      toolbar.className = 'format-toolbar';
 
-    const toolbarLabel = document.createElement('span');
-    toolbarLabel.className = 'format-label';
-    toolbarLabel.textContent = 'FORMAT WHATSAPP';
+      const toolbarLabel = document.createElement('span');
+      toolbarLabel.className = 'format-label';
+      toolbarLabel.textContent = 'FORMAT WHATSAPP';
 
-    const toolbarActions = document.createElement('div');
-    toolbarActions.className = 'format-actions';
+      const toolbarActions = document.createElement('div');
+      toolbarActions.className = 'format-actions';
 
-    const copyButton = document.createElement('button');
-    copyButton.type = 'button';
-    copyButton.className = 'btn btn-compact btn-primary';
-    copyButton.dataset.copy = format.id;
-    copyButton.textContent = 'COPY FORMAT';
+      const copyButton = document.createElement('button');
+      copyButton.type = 'button';
+      copyButton.className = 'btn btn-compact btn-primary';
+      copyButton.dataset.copy = format.id;
+      copyButton.textContent = 'COPY FORMAT';
 
-    const previewButton = document.createElement('button');
-    previewButton.type = 'button';
-    previewButton.className = 'btn btn-compact';
-    previewButton.dataset.preview = format.id;
-    previewButton.textContent = 'PREVIEW';
+      toolbarActions.append(copyButton);
+      toolbar.append(toolbarLabel, toolbarActions);
+      formatBox.append(toolbar);
+    }
 
-    toolbarActions.append(previewButton, copyButton);
-    toolbar.append(toolbarLabel, toolbarActions);
-    formatBox.append(toolbar, formatText);
+    formatBox.append(formatText);
     panel.append(head, formatBox);
     panelsElement.append(panel);
   });
@@ -264,59 +252,8 @@ let terminalState: TerminalState = 'open';
 let isZoomed = false;
 let transitionTimer: number | undefined;
 
-let previewFormat: JapostFormat | null = null;
-let previewTrigger: HTMLButtonElement | null = null;
-let modalTimer: number | undefined;
-
 const syncBodyLock = (): void => {
-  const shouldLock = isZoomed || !previewModal.hidden;
-  document.body.classList.toggle('no-scroll', shouldLock);
-};
-
-const openPreview = (id: FormatId, trigger: HTMLButtonElement): void => {
-  const format = formatById(id);
-
-  previewFormat = format;
-  previewTrigger = trigger;
-  previewTitle.textContent = format.title;
-  previewText.textContent = format.body;
-
-  if (modalTimer !== undefined) {
-    window.clearTimeout(modalTimer);
-  }
-
-  previewModal.hidden = false;
-  previewModal.classList.remove('is-closing');
-  void previewModal.offsetWidth;
-  previewModal.classList.add('is-open');
-  syncBodyLock();
-  closePreviewButton.focus();
-};
-
-const closePreview = (): void => {
-  if (previewModal.hidden) {
-    return;
-  }
-
-  previewModal.classList.remove('is-open');
-  previewModal.classList.add('is-closing');
-  syncBodyLock();
-
-  if (modalTimer !== undefined) {
-    window.clearTimeout(modalTimer);
-  }
-
-  modalTimer = window.setTimeout(
-    () => {
-      previewModal.hidden = true;
-      previewModal.classList.remove('is-closing');
-      previewFormat = null;
-      syncBodyLock();
-      previewTrigger?.focus();
-      previewTrigger = null;
-    },
-    reducedMotion.matches ? 0 : 160,
-  );
+  document.body.classList.toggle('no-scroll', isZoomed);
 };
 
 tabsElement.addEventListener('click', (event) => {
@@ -364,31 +301,6 @@ panelsElement.addEventListener('click', (event) => {
 
   if (copyButton?.dataset.copy) {
     void runCopy(copyButton, formatById(copyButton.dataset.copy as FormatId).body);
-    return;
-  }
-
-  const previewButton = target.closest<HTMLButtonElement>('[data-preview]');
-
-  if (previewButton?.dataset.preview) {
-    openPreview(previewButton.dataset.preview as FormatId, previewButton);
-  }
-});
-
-copyAllButton.addEventListener('click', () => {
-  void runCopy(copyAllButton, copyAllText);
-});
-
-previewCopyButton.addEventListener('click', () => {
-  if (previewFormat) {
-    void runCopy(previewCopyButton, previewFormat.body);
-  }
-});
-
-closePreviewButton.addEventListener('click', closePreview);
-
-previewModal.addEventListener('click', (event) => {
-  if ((event.target as HTMLElement).hasAttribute('data-close-preview')) {
-    closePreview();
   }
 });
 
@@ -512,16 +424,7 @@ dock.addEventListener('click', openTerminal);
 openTerminalButton.addEventListener('click', openTerminal);
 
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') {
-    return;
-  }
-
-  if (!previewModal.hidden) {
-    closePreview();
-    return;
-  }
-
-  if (isZoomed && terminalState === 'open') {
+  if (event.key === 'Escape' && isZoomed && terminalState === 'open') {
     setZoom(false);
   }
 });
