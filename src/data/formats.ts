@@ -16,14 +16,14 @@ export const formats: JapostFormat[] = [
     menu: 'KETENTUAN JAPOST',
     title: 'KETENTUAN JAPOST',
     badge: 'WAJIB DIBACA',
-    body: `* KETENTUAN JAPOST DI SINI :
+    body: `*KETENTUAN JAPOST DI SINI :*
 
 ᛝ SAVE NOMOR GW
 ᛝ WAJIB JOIN SALURAN
 ᛝ FEE RAMAH DI KANTONG
 ᛝ SETIAP JAPOST, MC / REKBER GW
 
-Link Saluran Utama :
+*Link Saluran Utama :*
 https://whatsapp.com/channel/0029VbARY7wDzgTJRNATIb3t
 
 *#SEMOGA AKUN KALIAN CEPAT SOLD, TRANSAKSI LANCAR, REZEKI MAKIN DERAS. AAMIIN!*`,

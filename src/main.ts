@@ -98,7 +98,7 @@ const buildInterface = (): void => {
       copyButton.type = 'button';
       copyButton.className = 'btn btn-compact btn-primary';
       copyButton.dataset.copy = format.id;
-      copyButton.textContent = 'COPY FORMAT';
+      copyButton.textContent = 'SALIN FORMAT';
 
       toolbarActions.append(copyButton);
       toolbar.append(toolbarLabel, toolbarActions);
@@ -207,7 +207,7 @@ const feedbackTimers = new WeakMap<HTMLButtonElement, number>();
 
 const setCopyFeedback = (button: HTMLButtonElement): void => {
   if (!button.dataset.originalLabel) {
-    button.dataset.originalLabel = button.textContent ?? 'COPY FORMAT';
+    button.dataset.originalLabel = button.textContent ?? 'SALIN FORMAT';
   }
 
   button.textContent = 'TERSALIN ✓';
@@ -220,7 +220,7 @@ const setCopyFeedback = (button: HTMLButtonElement): void => {
   }
 
   const timer = window.setTimeout(() => {
-    button.textContent = button.dataset.originalLabel ?? 'COPY FORMAT';
+    button.textContent = button.dataset.originalLabel ?? 'SALIN FORMAT';
     button.classList.remove('is-copied');
     feedbackTimers.delete(button);
   }, 1800);
